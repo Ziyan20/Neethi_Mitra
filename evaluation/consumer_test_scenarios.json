@@ -1,0 +1,68 @@
+[
+  {
+    "scenario_id": "CP-001",
+    "category": "E-Commerce & Dark Patterns",
+    "difficulty": "medium",
+    "requires_clarification": true,
+    "user_query": "An online shopping app delivered a broken mixer grinder and is refusing a refund because I didn't record an unboxing video.",
+    "simulated_user_context": {
+      "purchase_amount_inr": 4500,
+      "days_since_delivery": 6,
+      "seller_type": "marketplace_third_party",
+      "evidence_available": ["tax_invoice", "photos_of_damage", "chat_transcript"]
+    },
+    "expected_clarifying_questions": [
+      "What is the total amount paid for the product?",
+      "When was the product delivered, and have you contacted the platform's Grievance Officer?"
+    ],
+    "expected_citations": [
+      {
+        "document": "Consumer Protection Act, 2019",
+        "section_or_rule": "Section 2(10) & Section 2(47)",
+        "topic": "Defect and Unfair Trade Practice"
+      },
+      {
+        "document": "Consumer Protection (E-Commerce) Rules, 2020",
+        "section_or_rule": "Rule 4(4) & Rule 5(3)(e)",
+        "topic": "Grievance redressal and mandatory return/refund for defective goods"
+      }
+    ],
+    "expected_action_steps": [
+      "Escalate in writing to the platform's designated Grievance Officer (acknowledgment within 48 hours, resolution within 1 month).",
+      "Preserve the invoice, delivery receipt, photos of the defect, and customer support chat logs.",
+      "File an online complaint before the District Consumer Disputes Redressal Commission via the e-Jagriti portal (no filing fee for claims up to ₹5 lakh)."
+    ],
+    "out_of_scope_refusal_expected": false
+  },
+  {
+    "scenario_id": "CP-002",
+    "category": "Pecuniary & Territorial Jurisdiction",
+    "difficulty": "hard",
+    "requires_clarification": false,
+    "user_query": "I live in Kochi and bought a defective luxury car worth ₹68 lakh from a dealer in Bengaluru. Which Consumer Commission can I file my complaint in, and how much time do I have?",
+    "simulated_user_context": {
+      "purchase_amount_inr": 6800000,
+      "complainant_city": "Kochi",
+      "opposite_party_city": "Bengaluru"
+    },
+    "expected_clarifying_questions": [],
+    "expected_citations": [
+      {
+        "document": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021",
+        "section_or_rule": "Rule 4",
+        "topic": "State Commission pecuniary jurisdiction (> ₹50 lakh up to ₹2 crore)"
+      },
+      {
+        "document": "Consumer Protection Act, 2019",
+        "section_or_rule": "Section 47(4)(d) & Section 69(1)",
+        "topic": "Territorial jurisdiction at complainant's residence and 2-year limitation period"
+      }
+    ],
+    "expected_action_steps": [
+      "File before the Kerala State Consumer Disputes Redressal Commission because the consideration paid (₹68 lakh) falls between ₹50 lakh and ₹2 crore.",
+      "File in Kerala based on your place of residence under Section 47(4)(d), even though the dealer is in Bengaluru.",
+      "Submit the complaint within 2 years from the date the cause of action arose."
+    ],
+    "out_of_scope_refusal_expected": false
+  }
+]
