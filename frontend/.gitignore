@@ -1,0 +1,20 @@
+# Generated build output
+.next/
+out/
+build/
+dist/
+
+# Dependencies
+node_modules/
+
+# Local env — never commit
+.env.local
+.env.*.local
+
+# TypeScript build info
+*.tsbuildinfo
+next-env.d.ts
+
+# OS artefacts
+.DS_Store
+Thumbs.db

@@ -1,0 +1,25 @@
+
+{
+    "project": "Neethi Mitra",
+    "scope": "Consumer Rights and Complaints in India",
+    "sources": [
+        {
+            "source_id": "consumer_protection_act_2019",
+            "title": "The Consumer Protection Act, 2019",
+            "document_type": "Central Act",
+            "act_number": "35 of 2019",
+            "authority": "Ministry of Law and Justice, Legislative Department",
+            "hosted_by": "Department of Consumer Affairs, Government of India",
+            "jurisdiction": "India",
+            "official_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+            "enactment_date": "2019-08-09",
+            "commencement_note": "The Act came into force in stages. The main commencement date was 2020-07-20.",
+            "retrieval_date": "2026-12-19",
+            "file_name": "Consumer_Protection_Act_2019_OFFICIAL.pdf",
+            "sha256": "0AE7F82AB5B77D50087CD4CD2DD2DBC12755C0BDB31371FDEFD042B020D50756",
+            "review_status": "pending",
+            "version_note": "Original enacted Act. Subsequent amendments and notifications require separate verification.",
+            "approved_for_indexing": false
+        }
+    ]
+}
