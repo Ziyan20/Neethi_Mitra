@@ -5,10 +5,14 @@ import fitz  # PyMuPDF
 
 def extract_pdf_text(pdf_path: str) -> list[dict]:
     """
-    Extract text from a PDF, preserving page numbers.
+    Extract PDF text page-wise while preserving block coordinates.
 
-    Returns:
-        A list containing page numbers and extracted text.
+    Existing fields:
+        page_number
+        text
+
+    Additional field:
+        blocks: ordered text blocks with PDF coordinates.
     """
 
     file_path = Path(pdf_path)
@@ -35,11 +39,43 @@ def extract_pdf_text(pdf_path: str) -> list[dict]:
 
                 text = page.get_text("text").strip()
 
-                if text:
-                    extracted_pages.append({
-                        "page_number": page_number,
-                        "text": text
+                if not text:
+                    continue
+
+                blocks = []
+
+                for block_index, block in enumerate(
+                    page.get_text("blocks", sort=False)
+                ):
+                    x0, y0, x1, y1, block_text = block[:5]
+
+                    # Ignore non-text blocks.
+                    block_type = block[6] if len(block) > 6 else 0
+
+                    if block_type != 0:
+                        continue
+
+                    block_text = block_text.strip()
+
+                    if not block_text:
+                        continue
+
+                    blocks.append({
+                        "block_index": block_index,
+                        "x0": round(x0, 2),
+                        "y0": round(y0, 2),
+                        "x1": round(x1, 2),
+                        "y1": round(y1, 2),
+                        "text": block_text,
                     })
+
+                extracted_pages.append({
+                    "page_number": page_number,
+                    "text": text,
+                    "page_width": round(page.rect.width, 2),
+                    "page_height": round(page.rect.height, 2),
+                    "blocks": blocks,
+                })
 
     except Exception as error:
         print(f"PDF extraction error: {error}")

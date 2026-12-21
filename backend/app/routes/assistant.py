@@ -11,6 +11,7 @@ from backend.app.ingestion.source_register import (
     is_source_approved,
     get_source_metadata,
 )
+from backend.app.retrieval.hybrid_retriever import hybrid_search
 
 router = APIRouter(
     prefix="/api/assistant",
@@ -207,9 +208,11 @@ async def chat(
 
     # ── Retrieval ─────────────────────────────────────────────────────
     try:
-        raw_chunks = vector_store.search(
-            request.message,
+        raw_chunks = hybrid_search(
+            vector_store=vector_store,
+            query=request.message,
             top_k=RAG_TOP_K,
+            min_similarity_score=RAG_SCORE_THRESHOLD,
         )
     except Exception as search_error:
         # Unexpected search failure — treat as unavailable, do not
