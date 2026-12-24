@@ -31,6 +31,8 @@ test_model_ids.py
 # Generated vector data
 data/vector_store/
 data/legal_documents/
+# Session storage (Module 2 — transient user data, never commit)
+data/sessions/
 
 # Newly downloaded legal corpus files
 data/raw_pdfs/*

@@ -161,3 +161,117 @@ export interface HealthResponse {
 export async function checkHealth(): Promise<HealthResponse> {
   return apiFetch<HealthResponse>("/api/health", { method: "GET" });
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   MODULE 2 — SITUATION ASSESSMENT
+   POST /api/assess/start
+   POST /api/assess/{session_id}/answer
+   GET  /api/assess/{session_id}
+   ══════════════════════════════════════════════════════════════════════ */
+
+export type ComplaintCategory =
+  | "defective_goods"
+  | "deficiency_in_service"
+  | "unfair_trade_practice"
+  | "misleading_advertisement"
+  | "e_commerce"
+  | "out_of_scope";
+
+export type FactStatus = "confirmed" | "uncertain" | "missing";
+export type SessionPhase = "clarifying" | "complete" | "assessed";
+
+export interface FactSlot {
+  name: string;
+  label_en: string;
+  label_ml: string;
+  value: string | null;
+  supporting_text: string | null;
+  status: FactStatus;
+  required: boolean;
+}
+
+export interface SourceCitation {
+  source_id: string;
+  document_title: string;
+  act_number: string | null;
+  authority: string | null;
+  page_number: number | null;
+  chunk_excerpt: string;
+  similarity_score: number;
+  official_url: string | null;
+}
+
+export interface AssessmentResult {
+  session_id: string;
+  complaint_category: ComplaintCategory;
+  confirmed_facts: FactSlot[];
+  uncertain_facts: FactSlot[];
+  missing_facts: FactSlot[];
+  issue_summary: string;
+  clarified_query: string;
+  retrieval_status: "retrieved" | "no_results" | "unavailable";
+  legal_information: string | null;
+  sources: SourceCitation[];
+  turns_used: number;
+  language: Language;
+}
+
+/** Returned by both /start and /{session_id}/answer */
+export interface ClarificationResponse {
+  session_id: string;
+  phase: SessionPhase;
+  complaint_category: ComplaintCategory | null;
+  turn_number: number;
+  questions: string[];
+  message: string;
+  assessment: AssessmentResult | null;
+}
+
+/** Only returned by /start — contains the owner_token */
+export interface StartAssessmentResponse extends ClarificationResponse {
+  owner_token: string;
+}
+
+/** POST /api/assess/start */
+export interface StartAssessmentRequest {
+  complaint_text: string;  // 10–5000 chars
+  language: Language;
+}
+
+/** POST /api/assess/{session_id}/answer */
+export interface AnswerClarificationRequest {
+  session_id: string;
+  owner_token: string;
+  answer_text: string;  // 1–5000 chars
+  language: Language;
+}
+
+/**
+ * Start a new situation assessment session.
+ */
+export async function startAssessment(
+  request: StartAssessmentRequest
+): Promise<StartAssessmentResponse> {
+  if (request.complaint_text.trim().length < 10) {
+    throw new Error("Please describe your problem in at least 10 characters.");
+  }
+  return apiFetch<StartAssessmentResponse>("/api/assess/start", {
+    method: "POST",
+    body: JSON.stringify(request),
+  });
+}
+
+/**
+ * Submit an answer to the current clarification turn.
+ */
+export async function answerClarification(
+  request: AnswerClarificationRequest
+): Promise<ClarificationResponse> {
+  return apiFetch<ClarificationResponse>(
+    `/api/assess/${encodeURIComponent(request.session_id)}/answer`,
+    {
+      method: "POST",
+      body: JSON.stringify(request),
+    }
+  );
+}

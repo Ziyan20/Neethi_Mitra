@@ -27,7 +27,7 @@ const NAV_LINKS: NavLink[] = [
     labelEn: "Assess My Issue",
     labelMl: "പ്രശ്‌നം വിലയിരുത്തൂ",
     href: "/assess",
-    comingSoon: true,
+    comingSoon: false,
   },
   {
     labelEn: "Document Simplifier",

@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.app.routes.assistant import router as assistant_router
+from backend.app.routes.assess import router as assess_router
 from backend.app.database.vector_store import VectorStore
 
 
@@ -70,6 +71,7 @@ app.add_middleware(
 )
 
 app.include_router(assistant_router)
+app.include_router(assess_router)
 
 
 @app.get("/")

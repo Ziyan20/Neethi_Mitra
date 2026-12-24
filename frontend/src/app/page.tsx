@@ -37,8 +37,9 @@ const MODULES = [
       "Describe your consumer problem in plain language. The system identifies relevant facts, asks targeted questions, and explains which consumer rights may apply to your situation.",
     descMl:
       "നിങ്ങളുടെ ഉപഭോക്തൃ പ്രശ്‌നം ലളിതമായ ഭാഷയിൽ വിവരിക്കൂ. ബന്ധപ്പെട്ട വസ്തുതകൾ തിരിച്ചറിഞ്ഞ് ഏത് അവകാശങ്ങൾ ബാധകമാകുമെന്ന് വ്യക്തമാക്കുന്നു.",
-    statusEn: "Coming Soon",
-    statusMl: "ഉടൻ വരുന്നു",
+    statusEn: "Beta",
+    statusMl: "ബീറ്റ",
+    href: "/assess",
   },
   {
     id: "simplify",
